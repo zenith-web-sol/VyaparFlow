@@ -1,0 +1,245 @@
+@import 'tailwindcss';
+
+/* Dark mode is toggled by adding the "dark" class on <html>. */
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Design tokens (see Architecture doc, section 6) ---------- */
+:root {
+  --background: #f7f8fc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #eef0f7;
+  --muted-foreground: #5b6784;
+  --border: #e4e7f0;
+  --input: #e4e7f0;
+  --brand: #3b82f6; /* the brand blue: logo, rings, accents. Too light for white text (3.7:1), so buttons use --primary */
+  --primary: #2563eb; /* brand blue one step darker so white text passes AA contrast (5.2:1) */
+  --primary-foreground: #ffffff;
+  --accent-to: #1d4ed8; /* second stop of the brand gradient (dark enough for white text, AA) */
+  --ring: #3b82f6;
+  --field-border: #8791aa; /* input borders: 3:1 contrast against the card, per WCAG non-text contrast */
+  --success: #16a34a;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --radius: 0.5rem;
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 4px 16px rgb(15 23 42 / 0.05);
+}
+
+.dark {
+  --background: #0b1020;
+  --foreground: #e8ebf5;
+  --card: #131a2e;
+  --card-foreground: #e8ebf5;
+  --muted: #1a2340;
+  --muted-foreground: #94a0bd;
+  --border: #252e4a;
+  --input: #252e4a;
+  --brand: #3b82f6;
+  --primary: #3b82f6; /* the exact brand blue; dark text on it passes AA */
+  --primary-foreground: #0b1020;
+  --accent-to: #60a5fa;
+  --ring: #60a5fa;
+  --field-border: #5c6a94;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #f87171;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* Expose tokens as Tailwind utilities: bg-background, text-muted-foreground, etc. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-brand: var(--brand);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent-to: var(--accent-to);
+  --color-ring: var(--ring);
+  --color-field-border: var(--field-border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --radius-md: var(--radius);
+  --radius-xl: var(--radius-card);
+  --shadow-card: var(--shadow-card);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+  }
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Slim, themed scrollbars (page, tables, menus) instead of the chunky browser default.
+   Thumb and track use theme colours so they work in light and dark. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--muted-foreground) 70%, transparent);
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* Phones: keep the room for content and keep scrolling smooth inside tables and menus. */
+@media (max-width: 1023px) {
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .overflow-x-auto,
+  .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Money and stats line up nicely with tabular numbers. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--primary), var(--accent-to));
+}
+
+/* Faint dot grid behind the landing hero, fading out toward the edges. */
+.bg-dot-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--foreground) 16%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 70%);
+}
+
+/* The hero's ruled day-book lines. The faint blue rules fade out toward the bottom. */
+.bg-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    color-mix(in srgb, var(--primary) 13%, transparent) 39px,
+    color-mix(in srgb, var(--primary) 13%, transparent) 40px
+  );
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+/* A day-book page: paper with ink that stays readable in both themes. */
+:root {
+  --paper: #fdfdff;
+  --ink: #1b2760;
+}
+.dark {
+  --paper: #172037;
+  --ink: #d5dcff;
+}
+.ledger-paper {
+  background-color: var(--paper);
+  color: var(--ink);
+  transform-style: preserve-3d;
+}
+.font-hand {
+  font-family: 'Caveat', 'Inter', ui-sans-serif, system-ui, cursive;
+  font-weight: 600;
+}
+
+/* Lenis (smooth scrolling) needs these rules; they are the library's own stylesheet. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Gentle entrance for page content (switched off by the reduced-motion rule below). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+/* The mobile navigation drawer slides in from the left. */
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.animate-slide-in {
+  animation: slide-in 0.22s ease-out both;
+}
+
+/* Respect users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Chart colours (validated categorical slots 1 and 2, light and dark) ---------- */
+:root {
+  --series-1: #257de0; /* blue */
+  --series-2: #f47230; /* orange */
+}
+.dark {
+  --series-1: #338ced;
+  --series-2: #e76624;
+}

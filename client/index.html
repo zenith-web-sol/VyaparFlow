@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VyaparFlow: Smart Wholesale Business Management</title>
+    <meta
+      name="description"
+      content="VyaparFlow keeps stock, orders, customers, suppliers and PDF invoices in one workspace for wholesalers and distributors."
+    />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="application-name" content="VyaparFlow" />
+
+    <!-- Browser tab icon, home-screen icons and install manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Link previews (WhatsApp, LinkedIn, X, Slack, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VyaparFlow" />
+    <meta property="og:title" content="VyaparFlow: Smart Wholesale Business Management" />
+    <meta
+      property="og:description"
+      content="Stock, orders, customers, suppliers and invoices for wholesalers, in one workspace."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VyaparFlow shield logo with the letters V and F" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VyaparFlow: Smart Wholesale Business Management" />
+    <meta
+      name="twitter:description"
+      content="Stock, orders, customers, suppliers and invoices for wholesalers, in one workspace."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
+    <!-- Structured data: tells Google what this site is -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "VyaparFlow",
+            "url": "__SITE_URL__/",
+            "logo": "__SITE_URL__/icon-512.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "VyaparFlow",
+            "publisher": { "@id": "__SITE_URL__/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "VyaparFlow",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Wholesale business management: inventory, sales orders, customers, suppliers, purchase orders, PDF invoices and analytics.",
+            "url": "__SITE_URL__/"
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before first paint to avoid a light/dark flash.
+      try {
+        var t = JSON.parse(localStorage.getItem('vf-theme') || '{}').state?.theme;
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>VyaparFlow: Smart Wholesale Business Management</h1>
+      <p>
+        VyaparFlow keeps stock, orders, customers, suppliers and invoices in one workspace for wholesalers and
+        distributors. Please turn on JavaScript to use it.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

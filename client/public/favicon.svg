@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VyaparFlow">
+  <defs>
+    <linearGradient id="g" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.5" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 2.5 56.5 10.5v21c0 15-10.3 25.2-24.500 30.5C17.8 56.7 7.5 46.5 7.5 31.5v-21Z" fill="url(#g)"/>
+  <path d="M32 6.5 52.5 13.2v18.3c0 12.7-8.6 21.4-20.5 26.5C20.1 52.9 11.5 44.2 11.5 31.5V13.2Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+  <g transform="translate(0 1.5)" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17.5 17.5 26 44.5 34.5 17.5"/>
+    <path d="M41 44.5V17.5H50.5M41 30.5H48.5"/>
+  </g>
+</svg>
