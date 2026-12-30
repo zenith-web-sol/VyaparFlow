@@ -36,3 +36,28 @@ export async function downloadInvoice(id, number) {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
+
+// Opens the invoice PDF in a new browser tab so it can be read (and printed or saved from
+// the browser's own PDF viewer). The tab is opened first, inside the click, because
+// browsers block pop-ups that are opened after waiting for the network.
+export async function viewInvoice(id) {
+  const tab = window.open('', '_blank');
+  try {
+    const response = await api.get(`/orders/${id}/invoice`, { responseType: 'blob' });
+    const url = URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
+    if (tab) tab.location.href = url;
+    else window.location.href = url; // pop-ups blocked: show it in this tab instead
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (error) {
+    tab?.close();
+    const blob = error.response?.data;
+    if (blob instanceof Blob) {
+      try {
+        error.response.data = JSON.parse(await blob.text());
+      } catch {
+        // keep the generic error
+      }
+    }
+    throw error;
+  }
+}

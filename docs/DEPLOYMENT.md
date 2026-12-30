@@ -93,4 +93,5 @@ Instead of calling Render directly, the website forwards `/api` to Render, so th
 
 1. Copy `client/vercel.proxy.example.json` over `client/vercel.json` and replace `YOUR-API.onrender.com` with your Render host.
 2. In Vercel set `VITE_API_URL` = `/api` and `VITE_SOCKET_URL` = `https://vyaparflow-api.onrender.com` (live notifications use a WebSocket, which Vercel cannot forward).
-3. Redeploy. `CLIENT_ORIGINS` stays the same (the socket still needs it).
+3. On Render add `TRUST_PROXY_HOPS` = `2` so rate limits still see each visitor's real address.
+4. Redeploy. `CLIENT_ORIGINS` stays the same (the socket still needs it).

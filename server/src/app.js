@@ -16,7 +16,7 @@ import { uploadRoot } from './services/storage.service.js';
 const app = express();
 
 app.disable('x-powered-by');
-app.set('trust proxy', 1); // Render sits behind a proxy; needed for correct client IPs
+app.set('trust proxy', env.TRUST_PROXY_HOPS); // Render (and Vercel, if it forwards /api) sit in front; needed for correct client IPs
 app.use(helmet());
 app.use(cors(corsOptions));
 if (env.NODE_ENV !== 'test') app.use(morgan(env.isProd ? 'combined' : 'dev'));

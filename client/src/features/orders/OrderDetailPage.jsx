@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Download, XCircle } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Download, Eye, XCircle } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { toast } from '@/store/toastStore';
 import { ROLES } from '@/lib/roles';
@@ -13,7 +13,7 @@ import ConfirmDialog from '@/components/common/ConfirmDialog';
 import DataTable from '@/components/common/DataTable';
 import { PageSkeleton } from '@/components/common/Skeletons';
 import { METHOD_LABELS } from '@/features/suppliers/RecordPaymentDialog';
-import { getOrder, cancelOrder, downloadInvoice } from './ordersApi';
+import { getOrder, cancelOrder, downloadInvoice, viewInvoice } from './ordersApi';
 import OrderStatusBadge from './OrderStatusBadge';
 
 export default function OrderDetailPage() {
@@ -22,6 +22,7 @@ export default function OrderDetailPage() {
   const [state, setState] = useState({ order: null, loading: true, error: '', notFound: false });
   const [cancelling, setCancelling] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [viewing, setViewing] = useState(false);
 
   const load = useCallback(async () => {
     setState((previous) => ({ ...previous, loading: true, error: '', notFound: false }));
@@ -83,6 +84,16 @@ export default function OrderDetailPage() {
     setDownloading(false);
   };
 
+  const handleView = async () => {
+    setViewing(true);
+    try {
+      await viewInvoice(id);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
+    setViewing(false);
+  };
+
   const credit = order.total - order.amountPaid;
   const columns = [
     { key: 'item', header: 'Product', cell: (item) => (<><p className="font-medium">{item.name}</p><p className="text-xs text-muted-foreground">{item.sku}</p></>) },
@@ -100,9 +111,13 @@ export default function OrderDetailPage() {
         description={<><OrderStatusBadge status={order.status} /> <span className="ms-2">Created {formatDateTime(order.createdAt)}</span></>}
         actions={
           <>
-            <AppButton onClick={handleDownload} loading={downloading}>
+            <AppButton onClick={handleView} loading={viewing}>
+              <Eye size={16} aria-hidden="true" />
+              View invoice
+            </AppButton>
+            <AppButton variant="secondary" onClick={handleDownload} loading={downloading}>
               <Download size={16} aria-hidden="true" />
-              Download invoice
+              Download
             </AppButton>
             {isOwner && order.status === 'completed' && (
               <AppButton variant="secondary" onClick={() => setCancelling(true)}>
